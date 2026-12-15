@@ -17,7 +17,7 @@ def test_smi_uses_ids_and_keeps_unknown_different_from_zero():
 
 
 def test_drm_device_survives_card_renumbering_and_partial_counters(tmp_path):
-    node = tmp_path / "0000:0f:00.0"
+    node = tmp_path / "pci-device-0f"
     sensor = node / "hwmon" / "hwmon2"
     sensor.mkdir(parents=True)
     for file, value in {
