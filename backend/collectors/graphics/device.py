@@ -17,6 +17,7 @@ class Adapter:
     temperature: int | float | None = None
     shared: int | None = None
     unified: bool = False
+    reserved: int | None = None
 
     def project(self) -> dict:
         return {

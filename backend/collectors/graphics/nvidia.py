@@ -69,11 +69,14 @@ class Nvidia:
         item = Adapter(identity, name, "NVML")
         with contextlib.suppress(api.NVMLError):
             item.value = api.nvmlDeviceGetUtilizationRates(handle).gpu
-        try:
-            mem = api.nvmlDeviceGetMemoryInfo(handle)
+        with contextlib.suppress(api.NVMLError):
+            try:
+                # NVML v1 folds the driver's reserved pages into "used".
+                mem = api.nvmlDeviceGetMemoryInfo(handle, api.nvmlMemory_v2)
+                item.reserved = mem.reserved
+            except api.NVMLError:
+                mem = api.nvmlDeviceGetMemoryInfo(handle)
             item.used, item.total = mem.used, mem.total
-        except api.NVMLError:
-            pass
         with contextlib.suppress(api.NVMLError):
             item.temperature = api.nvmlDeviceGetTemperature(handle, api.NVML_TEMPERATURE_GPU)
         return item

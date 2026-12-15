@@ -56,6 +56,10 @@ def test_live_nvidia_or_graceful_absence():
         items = probe.read()
         assert len(items) == len({d.id for d in items})
         assert all(d.total is None or d.total > 0 for d in items)
+        for item in items:
+            if item.reserved is not None:
+                assert item.used is not None and item.total is not None
+                assert item.used + item.reserved <= item.total
         assert [d.id for d in probe.read()] == [d.id for d in items]
     finally:
         probe.close()
