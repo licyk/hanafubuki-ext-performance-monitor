@@ -1,0 +1,50 @@
+schema = 1
+id = "io.github.licyk.performance-monitor"
+name = { en = "Performance monitor", zh = "性能监测" }
+version = "0.1.0"
+publisher = "licyk"
+license = "GPL-3.0-only"
+description = { en = "View CPU, memory, graphics and disk activity in the title bar and a floating monitor.", zh = "在顶部栏和悬浮窗查看 CPU、内存、各张显卡与磁盘读数。" }
+
+[engines]
+hanafubuki = ">=0.4.51, <0.5"
+api = 2
+
+[update]
+url = "https://github.com/licyk/hanafubuki-ext-performance-monitor/releases/latest/download/latest.json"
+
+[backend]
+python = "backend/main.py"
+requirements = "requirements.txt"
+
+[contributes]
+settings = "schemas/settings.json"
+hideSettingsOverview = true
+
+[[contributes.ui]]
+slot = "shell.toolbar"
+anchor = "afterTaskCenter"
+kind = "frame"
+entry = "ui/toolbar/index.html"
+id = "meters"
+title = { en = "Performance monitor", zh = "性能监测" }
+requiresBackend = "hide"
+
+[[contributes.ui]]
+slot = "windows"
+kind = "frame"
+entry = "ui/floating/index.html"
+id = "monitor"
+title = { en = "Performance monitor", zh = "性能监测" }
+window = { mode = "floating", width = 378, height = 358, alwaysOnTop = true, frameless = true }
+requiresBackend = "placeholder"
+
+[[contributes.ui]]
+slot = "settings.sections"
+kind = "frame"
+entry = "ui/settings/index.html"
+id = "preferences"
+title = { en = "Performance monitor", zh = "性能监测" }
+icon = { lucide = "activity" }
+order = 10
+requiresBackend = "placeholder"

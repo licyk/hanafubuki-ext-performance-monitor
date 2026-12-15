@@ -1,0 +1,298 @@
+[
+  {
+    "key": "interval",
+    "kind": "select",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Sample interval",
+        "zh": "采样周期"
+      }
+    },
+    "default": "1",
+    "options": [
+      {
+        "value": "1",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "1 second",
+            "zh": "1 秒"
+          }
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "2 seconds",
+            "zh": "2 秒"
+          }
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "5 seconds",
+            "zh": "5 秒"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "paused",
+    "kind": "boolean",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Pause sampling",
+        "zh": "暂停采样"
+      }
+    },
+    "default": false
+  },
+  {
+    "key": "toolbarStyle",
+    "kind": "select",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Title bar",
+        "zh": "顶部栏样式"
+      }
+    },
+    "default": "bars",
+    "options": [
+      {
+        "value": "numbers",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Numbers",
+            "zh": "紧凑数字"
+          }
+        }
+      },
+      {
+        "value": "bars",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Bars",
+            "zh": "占用条"
+          }
+        }
+      },
+      {
+        "value": "trend",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Trends",
+            "zh": "趋势图"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "floatingStyle",
+    "kind": "select",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Floating window",
+        "zh": "悬浮窗样式"
+      }
+    },
+    "default": "trend",
+    "options": [
+      {
+        "value": "numbers",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Numbers",
+            "zh": "紧凑数字"
+          }
+        }
+      },
+      {
+        "value": "bars",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Bars",
+            "zh": "占用条"
+          }
+        }
+      },
+      {
+        "value": "trend",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Trends",
+            "zh": "趋势图"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "primary",
+    "kind": "select",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "First metric",
+        "zh": "首选指标"
+      }
+    },
+    "default": "cpu",
+    "options": [
+      {
+        "value": "cpu",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "CPU",
+            "zh": "CPU"
+          }
+        }
+      },
+      {
+        "value": "ram",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Memory",
+            "zh": "内存"
+          }
+        }
+      },
+      {
+        "value": "gpu",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "GPU",
+            "zh": "GPU"
+          }
+        }
+      },
+      {
+        "value": "vram",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "GPU memory",
+            "zh": "显存"
+          }
+        }
+      },
+      {
+        "value": "disk",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Disk",
+            "zh": "磁盘"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "secondary",
+    "kind": "select",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Second metric",
+        "zh": "第二指标"
+      }
+    },
+    "default": "gpu",
+    "options": [
+      {
+        "value": "cpu",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "CPU",
+            "zh": "CPU"
+          }
+        }
+      },
+      {
+        "value": "ram",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Memory",
+            "zh": "内存"
+          }
+        }
+      },
+      {
+        "value": "gpu",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "GPU",
+            "zh": "GPU"
+          }
+        }
+      },
+      {
+        "value": "vram",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "GPU memory",
+            "zh": "显存"
+          }
+        }
+      },
+      {
+        "value": "disk",
+        "label": {
+          "kind": "literal",
+          "text": {
+            "en": "Disk",
+            "zh": "磁盘"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "key": "gpu",
+    "kind": "text",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Graphics adapter",
+        "zh": "显卡"
+      }
+    },
+    "default": ""
+  },
+  {
+    "key": "volume",
+    "kind": "text",
+    "label": {
+      "kind": "literal",
+      "text": {
+        "en": "Volume",
+        "zh": "磁盘卷"
+      }
+    },
+    "default": ""
+  }
+]
