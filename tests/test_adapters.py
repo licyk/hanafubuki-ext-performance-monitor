@@ -68,6 +68,20 @@ def test_current_platform_queries_and_closes_its_drivers():
     try:
         one = catalog.read(time.monotonic())
         two = catalog.read(time.monotonic())
+        print(
+            "Available GPU counters:",
+            [
+                (
+                    card["source"],
+                    [
+                        key
+                        for key in ("value", "total", "used", "temperature", "shared")
+                        if card[key] is not None
+                    ],
+                )
+                for card in two
+            ],
+        )
         assert len({card["id"] for card in one}) == len(one)
         for card in two:
             assert card["value"] is None or 0 <= card["value"] <= 100
