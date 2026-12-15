@@ -1,0 +1,79 @@
+html[data-page="toolbar"],
+html[data-page="floating"] {
+  background: transparent;
+  overflow: hidden;
+}
+body {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+html[data-page="toolbar"] body,
+html[data-page="floating"] body {
+  background: transparent;
+}
+html[data-page="floating"],
+html[data-page="floating"] body,
+html[data-page="floating"] #app {
+  height: 100%;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+.between {
+  justify-content: space-between;
+}
+.clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.muted {
+  color: var(--text-secondary);
+  font: var(--type-caption);
+}
+.tone-cpu {
+  color: var(--accent-text);
+}
+.tone-gpu {
+  color: var(--success);
+}
+.tone-ram {
+  color: var(--text-secondary);
+}
+.tone-vram {
+  color: var(--success);
+}
+.tone-disk {
+  color: var(--warning);
+}
+strong,
+b {
+  font-weight: var(--weight-semibold);
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font: var(--type-subtitle);
+}
+h3 {
+  font: var(--type-body-strong);
+}
