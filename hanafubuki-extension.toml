@@ -1,13 +1,13 @@
 schema = 1
 id = "io.github.licyk.performance-monitor"
 name = { en = "Performance monitor", zh = "性能监测" }
-version = "0.1.0"
+version = "0.1.1"
 publisher = "licyk"
 license = "GPL-3.0-only"
 description = { en = "View CPU, memory, graphics and disk activity in the title bar and a floating monitor.", zh = "在顶部栏和悬浮窗查看 CPU、内存、各张显卡与磁盘读数。" }
 
 [engines]
-hanafubuki = ">=0.4.53, <0.5"
+hanafubuki = ">=0.4.76, <0.5"
 api = 2
 
 [update]
