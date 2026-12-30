@@ -41,6 +41,7 @@ requiresBackend = "placeholder"
 
 [[contributes.ui]]
 slot = "settings.sections"
+settings = { header = "hidden" }
 kind = "frame"
 entry = "ui/settings/index.html"
 id = "preferences"
