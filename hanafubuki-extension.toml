@@ -11,7 +11,7 @@ hanafubuki = ">=0.4.76, <0.5"
 api = 2
 
 [update]
-url = "https://github.com/licyk/hanafubuki-ext-performance-monitor/releases/latest/download/latest.json"
+url = "https://github.com/licyk/hanafubuki-ext-performance-monitor/releases/latest/download/latest-0.4.76.json"
 
 [backend]
 python = "backend/main.py"

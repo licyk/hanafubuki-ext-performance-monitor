@@ -50,4 +50,12 @@ cd ..
 python scripts/package.py
 ```
 
-`backend/collectors/` owns device reads, `backend/sampling/` owns timing and history, and `backend/protocol/` binds the host. `web/src/` builds the committed `ui/`. The package script creates an installable ZIP and `dist/latest.json` with its SHA-256.
+`backend/collectors/` owns device reads, `backend/sampling/` owns timing and history, and `backend/protocol/` binds the host. `web/src/` builds the committed `ui/`. The package script creates an installable ZIP and `dist/latest-0.4.76.json` with its SHA-256.
+
+### Updating from 0.1.0
+
+Upgrade Hanafubuki to 0.4.76 or a newer 0.4 release first, then install the new ZIP manually once. Subsequent updates use `latest-0.4.76.json`.
+
+从 0.1.0 升级时，先将宿主升级到 0.4.76 或更高的 0.4 系列版本，再手动安装一次新 ZIP。之后可在宿主内检查更新。
+
+When publishing, attach the ZIP and `latest-0.4.76.json`. Keep the original 0.1.0 `latest.json` unchanged alongside them for older clients. Verify that it still points to the original 0.1.0 archive. Older hosts select updates by platform and architecture before reading the ZIP's host requirement.

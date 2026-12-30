@@ -2,7 +2,7 @@
 
 The archive holds the package's files at its root (what Hanafubuki reads)
 and nothing of the repository's development: no tests, tools, caches or Git.
-``latest.json`` is written beside it: the update source the manifest's
+``latest-0.4.76.json`` is written beside it: the update source the manifest's
 ``[update] url`` names, one entry for every system, whose ``download_url``
 is the archive as the release ``v<version>`` publishes it.
 
@@ -31,7 +31,7 @@ FILES = (
 DIRECTORIES = ("backend", "ui", "schemas")
 SKIPPED_PARTS = ("__pycache__",)
 # The newest release's asset, as the manifest's `[update] url` names it.
-LATEST_ASSET = "/releases/latest/download/latest.json"
+LATEST_ASSET = "/releases/latest/download/latest-0.4.76.json"
 
 
 def package_files(root: Path = ROOT) -> list[str]:
@@ -54,7 +54,7 @@ def package_files(root: Path = ROOT) -> list[str]:
 
 
 def build(out: Path, root: Path = ROOT) -> Path:
-    """Writes the archive and its ``latest.json``.
+    """Writes the archive and its ``latest-0.4.76.json``.
 
     Args:
         out: The directory they go in.
@@ -70,17 +70,17 @@ def build(out: Path, root: Path = ROOT) -> Path:
         for name in package_files(root):
             target.write(root / name, name)
     entries = latest(archive, manifest["version"], manifest["update"]["url"])
-    (out / "latest.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    (out / "latest-0.4.76.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
     return archive
 
 
 def latest(archive: Path, version: str, update_url: str) -> list[dict[str, str]]:
-    """``latest.json`` for an archive: one entry for any system.
+    """``latest-0.4.76.json`` for an archive: one entry for any system.
 
     Args:
         archive: The archive.
         version: Its version, published as the release ``v<version>``.
-        update_url: The manifest's ``[update] url``, a GitHub release's ``latest.json``.
+        update_url: The manifest's ``[update] url``, a GitHub release's ``latest-0.4.76.json``.
 
     Returns:
         The entries.
@@ -89,7 +89,7 @@ def latest(archive: Path, version: str, update_url: str) -> list[dict[str, str]]
         ValueError: The update source is not a GitHub release's.
     """
     if not update_url.endswith(LATEST_ASSET):
-        raise ValueError(f"[update] url is not a GitHub release's latest.json: {update_url}")
+        raise ValueError(f"[update] url is not a GitHub release's latest-0.4.76.json: {update_url}")
     releases = update_url.removesuffix(LATEST_ASSET)
     return [
         {
