@@ -20,7 +20,7 @@ const response = () => new Response(new ReadableStream({ start(controller) {
 } }));
 const api = {
   meta: { host: { bridgeToken: "fixture" } },
-  backend: { fetch: (_: string, init: any) => { assert.equal(init.headers.Authorization, "Bearer fixture"); return response(); }, json: async () => snapshot },
+  backend: { url: "http://127.0.0.1:12345", fetch: (_: string, init: any) => { assert.equal(init.headers.Authorization, "Bearer fixture"); return response(); }, json: async () => snapshot },
   settings: { get: async () => ({}), patch: async (values: unknown) => values },
   contribute: { slot: (slot: unknown) => { slots.push(slot); return { dispose() {} }; } },
   windows: { open: async (options: unknown) => { native.push(options); return "fixture"; }, close: async () => {} },

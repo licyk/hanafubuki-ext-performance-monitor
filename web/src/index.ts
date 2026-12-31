@@ -1,5 +1,5 @@
 import { defineExtension, type Disposable } from "@hanafubuki/extension-sdk";
-import { defineComponent, h, Teleport } from "vue";
+import { defineComponent, h, onMounted, ref, Teleport } from "vue";
 import { backendClient } from "./app/client";
 import { monitor } from "./app/monitor";
 import Toolbar from "./features/toolbar/Toolbar.vue";
@@ -27,8 +27,19 @@ export default defineExtension({
       h("div", { class: "hf-perf hf-perf-toolbar" }, h(Toolbar, { model })) });
     const SettingsView = defineComponent({ inheritAttrs: false, setup: () => () =>
       h("div", { class: "hf-perf" }, h(Settings, { model })) });
-    const FloatingView = defineComponent({ inheritAttrs: false, setup: () => () =>
-      h(Teleport, { to: "body" }, h("div", { class: "hf-perf hf-perf-floating" }, h(Floating, { model }))) });
+    const FloatingView = defineComponent({ inheritAttrs: false, setup() {
+      const container = ref<HTMLElement | null>(null);
+      onMounted(() => container.value?.focus({ preventScroll: true }));
+      return () => h(Teleport, { to: "body" }, h("div", {
+        ref: container, class: "hf-perf hf-perf-floating", tabindex: -1,
+        onKeydown: (event: KeyboardEvent) => {
+          if (event.key === "Escape" && !event.defaultPrevented) {
+            event.stopPropagation();
+            void model.close();
+          }
+        },
+      }, h(Floating, { model })));
+    } });
     const SectionIcon = defineComponent({ setup: () => () => h(Icon, { name: "activity" }) });
     api.onDispose(model.start());
     if (window.location.hash === nativeRoute) {

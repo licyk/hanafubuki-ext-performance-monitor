@@ -41,7 +41,14 @@ export function backendClient(api: ExtensionApi, open: () => Promise<void>): Cli
   let reconnect: ReturnType<typeof setTimeout> | undefined;
   let latest: Snapshot | undefined;
   let status: string | undefined;
-  const authorize = { Authorization: `Bearer ${api.meta.host?.bridgeToken ?? ""}` };
+  function credentials() {
+    const token = api.meta.host?.bridgeToken;
+    const endpoint = api.backend.url ? new URL(api.backend.url) : null;
+    if (!token || !endpoint || endpoint.protocol !== "http:" || endpoint.hostname !== "127.0.0.1" || !endpoint.port) {
+      throw Error("Missing supervised loopback backend");
+    }
+    return { Authorization: `Bearer ${token}` };
+  }
   function backendState(next: string) {
     if (status !== next) {
       status = next;
@@ -59,7 +66,8 @@ export function backendClient(api: ExtensionApi, open: () => Promise<void>): Cli
   async function connect(controller: AbortController) {
     try {
       const response = await api.backend.fetch("/stream", {
-        headers: authorize,
+        headers: credentials(),
+        redirect: "error",
         signal: controller.signal,
         cache: "no-store",
       });
@@ -95,7 +103,8 @@ export function backendClient(api: ExtensionApi, open: () => Promise<void>): Cli
       // A late HTTP snapshot from an old session cannot replace data received
       // from the live stream while this request was in flight.
       const before = latest;
-      const value = await api.backend.json<Snapshot>("/snapshot", { headers: authorize, cache: "no-store" });
+      const value = await api.backend.json<Snapshot>("/snapshot", { headers: credentials(),
+        redirect: "error", cache: "no-store" });
       if (!latest || latest === before || latest.packet.session === value.packet.session) accept(value);
       return (latest?.packet ?? value.packet) as T;
     },
@@ -123,7 +132,8 @@ export function backendClient(api: ExtensionApi, open: () => Promise<void>): Cli
       try {
         accept(await api.backend.json<Snapshot>("/configure", {
           method: "POST",
-          headers: { ...authorize, "Content-Type": "application/json" },
+          redirect: "error",
+          headers: { ...credentials(), "Content-Type": "application/json" },
           body: "{}",
         }));
       } catch { /* reconcile on next stream reconnect */ }

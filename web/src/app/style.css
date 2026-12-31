@@ -1,64 +1,64 @@
 .hf-perf { min-width: 0; font-variant-numeric: tabular-nums; }
 .hf-perf-toolbar { width: 152px; max-width: 100%; }
 .hf-perf-floating { position: fixed; inset: 0; z-index: 2147483647; }
- .hf-perf .stack {
+.hf-perf .stack {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
 }
- .hf-perf .line {
+.hf-perf .line {
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
 }
- .hf-perf .wrap {
+.hf-perf .wrap {
   flex-wrap: wrap;
 }
- .hf-perf .grow {
+.hf-perf .grow {
   flex: 1;
   min-width: 0;
 }
- .hf-perf .between {
+.hf-perf .between {
   justify-content: space-between;
 }
- .hf-perf .clip {
+.hf-perf .clip {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
- .hf-perf .muted {
+.hf-perf .muted {
   color: var(--text-secondary);
   font: var(--type-caption);
 }
- .hf-perf .tone-cpu {
+.hf-perf .tone-cpu {
   color: var(--accent-text);
 }
- .hf-perf .tone-gpu {
+.hf-perf .tone-gpu {
   color: var(--success);
 }
- .hf-perf .tone-ram {
+.hf-perf .tone-ram {
   color: var(--text-secondary);
 }
- .hf-perf .tone-vram {
+.hf-perf .tone-vram {
   color: var(--success);
 }
- .hf-perf .tone-disk {
+.hf-perf .tone-disk {
   color: var(--warning);
 }
- .hf-perf strong,
- .hf-perf b {
+.hf-perf strong,
+.hf-perf b {
   font-weight: var(--weight-semibold);
 }
- .hf-perf h2,
- .hf-perf h3,
- .hf-perf p {
+.hf-perf h2,
+.hf-perf h3,
+.hf-perf p {
   margin: 0;
 }
- .hf-perf h2 {
+.hf-perf h2 {
   font: var(--type-subtitle);
 }
- .hf-perf h3 {
+.hf-perf h3 {
   font: var(--type-body-strong);
 }
