@@ -25,13 +25,10 @@ function mockFrame() {
   const requests: string[] = [];
   let calls = 0;
   const client = {
-    ready() {},
     onState: register("push"),
     onLocale: register("locale"),
     onBackend: register("backend"),
     onSettings: register("prefs"),
-    onLayoutReady: register("layoutReady"),
-    onLayout: register("layout"),
     getSettings: async () => ({ values: {} }),
     patchSettings: async (patch: object) => {
       if (errors.length) throw Error(errors.pop());
@@ -73,9 +70,6 @@ test("subscribes first, ignores superseded snapshots and restarts at the new ses
   fire("backend", { state: "active" });
   await ready();
   expect(ui.packet.value?.session).toBe("new");
-  fire("layoutReady", { width: 96, dpr: 1 });
-  fire("layout", { width: 150, dpr: 2 });
-  expect(ui.layout.value?.dpr).toBe(2);
   stop();
   expect(listeners.size).toBe(0);
 });

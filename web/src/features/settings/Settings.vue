@@ -7,20 +7,10 @@ import Details from "../floating/Details.vue";
 import Dashboard from "../floating/Dashboard.vue";
 import Toolbar from "../toolbar/Toolbar.vue";
 const { model } = defineProps<{ model: Monitor }>();
-const { t, status, failed, clock, layout } = model;
+const { t, status, failed, clock } = model;
 </script>
 <template>
-  <main
-    class="stack prefs"
-    :class="layout?.density"
-    :style="{
-      '--preview-width':
-        Math.min(
-          160,
-          Math.max(96, Math.round((layout?.width ?? 1000) * 0.15)),
-        ) + 'px',
-    }"
-  >
+  <main class="stack prefs">
     <header class="line between wrap">
       <div class="line wrap">
         <h2>{{ t("title") }}</h2>
@@ -73,7 +63,7 @@ const { t, status, failed, clock, layout } = model;
   padding: var(--space-3);
 }
 .toolbar-preview {
-  width: var(--preview-width);
+  width: clamp(96px, 15cqi, 160px);
   border: 1px solid var(--stroke-divider);
   border-radius: var(--radius-control);
   background: var(--fill-layer-solid);

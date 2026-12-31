@@ -1,7 +1,7 @@
 # Development tooling only: the extension is not a Python distribution.
 [project]
 name = "hanafubuki-ext-performance-monitor"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.10"
 
 [tool.ruff]
@@ -13,8 +13,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
 # The backend's Chinese strings use full-width punctuation on purpose.
 ignore = ["RUF001"]
 
-# The development tools (tests, scripts/package.py) need 3.11's tomllib; what
-# ships stays 3.10-compatible, which ruff's target checks.
+# Runtime supports 3.10+; ruff checks the minimum supported syntax.
 [tool.ty.environment]
 python-platform = "all"
 python-version = "3.11"

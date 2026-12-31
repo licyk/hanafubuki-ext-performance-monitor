@@ -1,21 +1,15 @@
-import type * as Frame from "@hanafubuki/extension-sdk/frame";
-
-export type Client = Pick<
-  typeof Frame,
-  | "ready"
-  | "onLocale"
-  | "onLayout"
-  | "onLayoutReady"
-  | "onBackend"
-  | "state"
-  | "onState"
-  | "getSettings"
-  | "onSettings"
-  | "patchSettings"
-  | "openWindow"
-  | "closeWindow"
-  | "startWindowDrag"
->;
+export interface Client {
+  onLocale(fn: (locale: string) => void): () => void;
+  onBackend(fn: (status: { state: string }) => void): () => void;
+  state<T>(): Promise<T>;
+  onState<T>(fn: (value: T) => void): () => void;
+  getSettings(): Promise<{ values: Record<string, unknown> }>;
+  onSettings(fn: (values: Record<string, unknown>) => void): () => void;
+  patchSettings(patch: Partial<Settings>): Promise<{ values: Record<string, unknown> }>;
+  openWindow(id: string): Promise<void>;
+  closeWindow(): Promise<void>;
+  startWindowDrag(): Promise<void>;
+}
 export type Metric = "cpu" | "ram" | "gpu" | "vram" | "disk";
 export type Style = "trend" | "bars" | "numbers";
 export type NumberValue = number | null;

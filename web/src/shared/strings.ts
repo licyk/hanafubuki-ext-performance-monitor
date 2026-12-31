@@ -1,4 +1,4 @@
-import fields from "../../../schemas/settings.json";
+import fields from "./settings.json";
 import type { Settings } from "./types";
 
 const strings = {

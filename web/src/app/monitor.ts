@@ -1,5 +1,4 @@
 import { computed, ref, shallowRef } from "vue";
-import type { FrameLayout } from "@hanafubuki/extension-sdk/frame";
 import type { Client, Packet, Settings } from "../shared/types";
 import { defaults, translate, type Key } from "../shared/strings";
 import { readings } from "../shared/readings";
@@ -7,7 +6,6 @@ import { readings } from "../shared/readings";
 export type Monitor = ReturnType<typeof monitor>;
 export function monitor(client: Client, initial: string) {
   const locale = ref(initial);
-  const layout = shallowRef<FrameLayout | null>(null);
   const t = (key: Key) => translate(locale.value, key);
   const packet = shallowRef<Packet | null>(null);
   const data = computed(() => packet.value?.sample ?? null);
@@ -110,10 +108,7 @@ export function monitor(client: Client, initial: string) {
     }
   }
   function start() {
-    const resize = (box: FrameLayout) => (layout.value = box);
     const stop = [
-      client.onLayoutReady(resize),
-      client.onLayout(resize),
       client.onLocale((lang) => (locale.value = lang)),
       client.onSettings(settings),
       client.onState<Packet>(accept),
@@ -127,7 +122,6 @@ export function monitor(client: Client, initial: string) {
         } else if (wasOffline) void refresh();
       }),
     ];
-    client.ready();
     void refresh();
     void loadPreferences();
     return () => {
@@ -146,7 +140,6 @@ export function monitor(client: Client, initial: string) {
     prefs,
     cards,
     clock,
-    layout,
     primary,
     secondary,
     paused,
