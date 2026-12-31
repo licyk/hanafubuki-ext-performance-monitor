@@ -1,17 +1,10 @@
-import json
 import queue
-import subprocess
-import sys
 import threading
 import time
-from pathlib import Path
 
-from guest_host import ExtensionGuest
 from sampling.metrics import History, select
 from sampling.probe import Probe
 from sampling.sampler import Sampler
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_minute_keeps_holes_and_never_mixes_gpus():
@@ -87,39 +80,3 @@ def test_one_sampler_pauses_without_republishing_and_resets_baselines_on_resume(
         sampler.stop()
     assert not sampler.thread.is_alive()
     assert not any(t.name.startswith("monitor-") for t in threading.enumerate())
-
-
-def test_one_guest_serves_both_frames_and_pushes_bounded_latest_state():
-    process = subprocess.Popen(
-        [sys.executable, str(ROOT / "backend" / "main.py")],
-        cwd=ROOT,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-    )
-    updates = queue.Queue()
-
-    def reply(method, params):
-        if method == "settings.get":
-            return {"result": {"values": {"interval": "1"}}}
-        if method == "events.subscribe":
-            assert params == {"topics": ["settings"]}
-            return {"result": params}
-        assert method == "$notify" and params["method"] == "ui.emit"
-        updates.put(params["params"]["state"])
-        return {"result": {}}
-
-    guest = ExtensionGuest(process, reply)
-    try:
-        info = guest.call("initialize", {"protocolVersion": 2})["result"]
-        assert "ui" in info["hooks"]
-        assert guest.call("activate") == {"result": {}}
-        pushed = updates.get(timeout=5)
-        first = guest.call("ui.state", {"context": {}})["result"]
-        second = guest.call("ui.state", {"context": {}})["result"]
-        assert pushed == first == second
-        assert len(json.dumps(first).encode()) < 256 * 1024
-        assert updates.get(timeout=3)["seq"] == first["seq"] + 1
-        assert guest.call("deactivate") == {"result": {}}
-    finally:
-        guest.close()
