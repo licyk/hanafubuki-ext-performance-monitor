@@ -25,7 +25,7 @@ def test_update_feed_and_native_v2_package(tmp_path):
         assert b"__hanafubukiRuntime" in bundle.read("dist/index.js")
     schema = ROOT / "web/node_modules/@hanafubuki/extension-sdk/schemas/extension.schema.json"
     jsonschema.validate(manifest, json.loads(schema.read_text(encoding="utf-8")))
-    assert manifest["engines"]["hanafubuki"] == ">=0.5.0"
+    assert manifest["engines"]["hanafubuki"] == ">=0.5.3"
     assert manifest["update"]["url"].endswith(f"/{feed.name}")
     assert entry["version"] == manifest["version"]
     assert entry["download_url"].endswith(f"/v{entry['version']}/{archive.name}")

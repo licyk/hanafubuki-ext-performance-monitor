@@ -6,7 +6,7 @@
   "author": "licyk",
   "license": "GPL-3.0-only",
   "description": { "en": "View CPU, memory, graphics and disk activity in the title bar and a floating monitor.", "zh": "在顶部栏和悬浮窗查看 CPU、内存、显卡和磁盘动态。" },
-  "engines": { "hanafubuki": ">=0.5.0" },
+  "engines": { "hanafubuki": ">=0.5.3" },
   "frontend": { "entry": "dist/index.js", "style": "dist/style.css" },
   "backend": { "runtime": "python", "entry": "backend/main.py", "requirements": "requirements.txt", "sdWebuiAllInOne": false },
   "update": { "url": "https://github.com/licyk/hanafubuki-ext-performance-monitor/releases/latest/download/latest.json" }

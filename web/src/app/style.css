@@ -1,6 +1,6 @@
 .hf-perf { min-width: 0; font-variant-numeric: tabular-nums; }
 .hf-perf-toolbar { width: 152px; max-width: 100%; }
-.hf-perf-floating { position: fixed; inset: 0; z-index: 2147483647; }
+.hf-perf-floating { position: absolute; inset: 0; overflow: hidden; }
 .hf-perf .stack {
   display: flex;
   flex-direction: column;
